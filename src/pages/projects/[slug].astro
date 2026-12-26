@@ -1,0 +1,6 @@
+---
+import Case from '../../components/Case.astro';
+import { getContent } from '../../lib/content';
+export const getStaticPaths = () => getContent('en').projects.map(({ slug }) => ({ params: { slug } }));
+---
+<Case slug={Astro.params.slug} />

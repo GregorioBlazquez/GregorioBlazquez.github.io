@@ -1,6 +1,7 @@
 ---
 import Flow from './Flow.astro';
 import { getContent } from '../lib/content';
+import { address } from '../lib/ui';
 const { lang, t, projects } = getContent(Astro.currentLocale);
 const list = new Intl.ListFormat(lang === 'en' ? 'en-GB' : lang, { type: 'conjunction' });
 ---
@@ -14,6 +15,7 @@ const list = new Intl.ListFormat(lang === 'en' ? 'en-GB' : lang, { type: 'conjun
             <p>{p.summary}</p>
             {p.stack.length > 0 && <p class="facts">{t.builtWith} {list.format(p.stack)}.</p>}
             <p class="links">
+              <a href={address(lang, `projects/${p.slug}/`)} aria-label={`${t.readCase}: ${p.title}`}>{t.readCase}</a>
               <a href={p.link}>{p.linkLabel ?? t.viewCode}</a>
               {p.moreLinks.map((l) => <a href={l.url}>{l.label}</a>)}
             </p>

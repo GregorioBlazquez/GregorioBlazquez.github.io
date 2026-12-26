@@ -1,0 +1,25 @@
+---
+import { getContent } from '../lib/content';
+import { address, homes, languages, type Lang } from '../lib/ui';
+/** This page's address, relative to the home page. */
+interface Props { page?: string }
+const { page = '' } = Astro.props;
+const { lang, t } = getContent(Astro.currentLocale);
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const home = page ? homes[lang] : '';
+---
+<nav aria-label={t.sections}>
+  <a href={`${home}#projects`}>{t.projects}</a>
+  <a href={`${home}#path`}>{t.path}</a>
+  <a href={`${home}#tools`}>{t.tools}</a>
+  <a href="#contact">{t.contact}</a>
+  <a class="lang" href={address(other, page)} hreflang={other} lang={other}>{languages[other]}</a>
+</nav>
+
+<style>
+  nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.2rem 1.6rem; padding: 1.5rem var(--gutter) 0; font: 600 1.05rem/1.7 var(--display); }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 0.12em; }
+  nav .lang { color: var(--albero); }
+  @media (max-width: 46rem) { nav { justify-content: flex-start; column-gap: 1.1rem; font-size: 1rem; } }
+</style>

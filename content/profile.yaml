@@ -8,8 +8,9 @@ role:
   en: Smart Cities Developer
   es: Desarrollador de Smart Cities
 company: Telefónica
+location: { en: "Seville, Spain", es: "Sevilla, España" }
 
-# The sentence at the top of the page.
+# The sentence at the top of the page and in the GitHub profile.
 tagline:
   en: >-
     Mathematician and developer in Seville. I build the data systems that
@@ -38,27 +39,34 @@ about:
       FIWARE que recoge lo que cuentan los sensores y servicios de una ciudad y
       lo convierte en datos que se pueden consultar.
   - en: >-
-      Most of my time goes into two open-source projects, Kafnus and FIWARE Data
-      Access. Before that I studied Mathematics and Computer Science at the
+      Most of my time goes into two open-source projects, FIWARE Data Access and
+      Kafnus. Before that I studied Mathematics and Computer Science at the
       Universidad Autónoma de Madrid, then took a master's in Big Data, Data
-      Science and AI at the Complutense. After that I started another one, in
-      teaching mathematics.
+      Science and AI at the Complutense. I am now on another one, in advanced
+      mathematics, at UNED.
     es: >-
-      Dedico la mayor parte del tiempo a dos proyectos de código abierto, Kafnus
-      y FIWARE Data Access. Antes estudié Matemáticas e Ingeniería Informática
+      Dedico la mayor parte del tiempo a dos proyectos de código abierto, FIWARE
+      Data Access y Kafnus. Antes estudié Matemáticas e Ingeniería Informática
       en la Universidad Autónoma de Madrid e hice un máster en Big Data, Data
-      Science e IA en la Complutense. Después empecé otro, el de profesorado de
-      matemáticas.
-  - en: Away from the keyboard I play padel and football, run, and climb.
-    es: Lejos del teclado juego al pádel y al fútbol, corro y escalo.
+      Science e IA en la Complutense. Ahora curso otro, el de Matemáticas
+      Avanzadas de la UNED.
+  - en: >-
+      I also like teaching mathematics. I was a student at ESTALMAT, a programme
+      for mathematically gifted children, and now I teach some of its Saturday
+      sessions.
+    es: >-
+      También me gusta enseñar matemáticas. Fui alumno de ESTALMAT, un programa
+      para niños con talento matemático, y ahora doy algunas de sus clases de
+      los sábados.
+  - en: Away from the keyboard I play padel and football, run, and climb. I also enjoy reading and music.
+    es: Lejos del teclado juego al pádel y al fútbol, corro y escalo. También me gustan la lectura y la música.
 
 email: grblazquezm@gmail.com
 linkedin: https://www.linkedin.com/in/grblazquezm
 github: https://github.com/GregorioBlazquez
 
-# To show a CV link: put the PDF in public/ and uncomment the next line.
-# For one per language, use en: /cv-en.pdf and es: /cv-es.pdf below it instead.
-# cv: /cv.pdf
+# The build creates these two PDFs. Their layout is in cv.yaml.
+cv: { en: /cv-en.pdf, es: /cv-es.pdf }
 
 contact:
   en: >-
@@ -67,3 +75,7 @@ contact:
   es: >-
     Encantado de hablar de ciudades inteligentes, datos o código abierto. Lo más
     rápido es escribirme un correo.
+
+languages:
+  - { en: Spanish (native), es: Español (nativo) }
+  - { en: "English (B2/C, Aptis, British Council)", es: "Inglés (B2/C, Aptis, British Council)" }

@@ -1,68 +1,241 @@
-# Jobs and studies, newest first. Any text can be written once, or as
-# en: / es: when it needs translating.
+# Every job and every study, newest first. The website, the CVs, the GitHub
+# profile and the LinkedIn text all read from here. Any text can be written
+# once, or as en: / es: when it needs translating.
 #
-#   kind         work or study (sets the colour)
-#   dates        the text people read
-#   start, end   YYYY-MM, used to place the bar. Leave out end if it's ongoing.
+#   id           short name, used by cv.yaml to pick entries
+#   kind         work or study (sets the colour on the website)
+#   start, end   YYYY-MM. Leave out end if it's ongoing. Dates are written for you.
+#   detail       one or two sentences. The website shows this.
+#   highlights   optional bullet points, most important first. For CV and LinkedIn.
+#   more         optional extra text, only for LinkedIn
+#   grade        optional, out of 10
+#   tech         optional list, for LinkedIn
+#   web, linkedin   write false to leave the entry out of that place
 
-- kind: work
+- id: telefonica
+  kind: work
   title: { en: Smart Cities Developer, es: Desarrollador de Smart Cities }
   place: Telefónica
   url: https://www.telefonica.com
-  dates: { en: October 2024 to now, es: desde octubre de 2024 }
+  location: { en: "Seville, Spain", es: "Sevilla, España" }
   start: 2024-10
   detail:
     en: >-
-      Building the Smart Cities platform: Kafnus, FIWARE Data Access, and
-      bringing OpenMetadata into the architecture.
+      Building Telefónica's Smart Cities platform, based on FIWARE: how city
+      data comes in, where it is stored and how people query it.
     es: >-
-      Desarrollo de la plataforma de Smart Cities: Kafnus, FIWARE Data Access y
-      la integración de OpenMetadata en la arquitectura.
+      Desarrollo de la plataforma de Smart Cities de Telefónica, basada en
+      FIWARE: cómo llegan los datos de una ciudad, dónde se guardan y cómo se
+      consultan.
+  highlights:
+    - en: >-
+        FIWARE Data Access (my main project now): Node.js service that exposes
+        analytical data through reusable, parameterised APIs, using DuckDB over
+        Parquet files in MinIO. It replaces Pentaho CDA.
+      es: >-
+        FIWARE Data Access (mi proyecto principal ahora): servicio en Node.js que
+        expone datos analíticos mediante APIs parametrizadas y reutilizables, con
+        DuckDB sobre ficheros Parquet en MinIO. Sustituye a Pentaho CDA.
+    - en: >-
+        Kafnus: one of the main developers of this Kafka-based persistence
+        system, which replaces Cygnus and stores NGSI notifications in PostGIS
+        and MongoDB. FIWARE Incubating component, listed in awesome-europe.
+      es: >-
+        Kafnus: uno de los principales desarrolladores de este sistema de
+        persistencia sobre Kafka, que sustituye a Cygnus y guarda notificaciones
+        NGSI en PostGIS y MongoDB. FIWARE Incubating, incluido en awesome-europe.
+    - en: >-
+        Contributions to other open-source parts of the architecture: Orion
+        Context Broker and IoT Agent JSON.
+      es: >-
+        Contribuciones a otros componentes de código abierto de la arquitectura:
+        Orion Context Broker e IoT Agent JSON.
+    - en: Analysis and use of OpenMetadata for the platform's data governance.
+      es: Análisis y uso de OpenMetadata para el gobierno del dato de la plataforma.
+  tech: [Node.js, Python, SQL, Apache Kafka, PostgreSQL/PostGIS, MongoDB, DuckDB, MinIO, Docker, Linux, Git]
 
-- kind: study
+- id: matematicas-avanzadas
+  kind: study
+  title: { en: Master's in Advanced Mathematics, es: Máster en Matemáticas Avanzadas }
+  place: UNED
+  url: https://www.uned.es/
+  start: 2026-10
+  detail:
+    en: Statistics and Operations Research track, with a focus on data science.
+    es: Especialidad de Estadística e Investigación Operativa, orientada a la ciencia de datos.
+
+- id: estalmat-profesor
+  kind: work
+  title: { en: Mathematics Teacher, es: Profesor de Matemáticas }
+  place: ESTALMAT Castilla-La Mancha (UCLM)
+  location: { en: "Castilla-La Mancha, Spain", es: "Castilla-La Mancha, España" }
+  start: 2025-10
+  detail:
+    en: >-
+      Saturday sessions for students aged 11 to 15 with a talent for
+      mathematics.
+    es: >-
+      Clases los sábados para alumnado de 6º de Primaria a 3º de ESO con talento
+      matemático.
+  more:
+    en: >-
+      ESTALMAT is the project of Spain's Royal Academy of Sciences that finds
+      and supports students with mathematical talent. We work on topics they
+      rarely see at school. I was a student on the programme from 2013 to 2018.
+    es: >-
+      ESTALMAT (Estímulo del Talento Matemático) es el proyecto de la Real
+      Academia de Ciencias que detecta y acompaña a alumnado con talento
+      matemático. Trabajo contenidos que no suelen verse en el aula. Fui alumno
+      del programa entre 2013 y 2018.
+
+- id: master-profesorado
+  kind: study
   title: { en: Master's in Mathematics Teaching, es: Máster en Profesorado de Matemáticas }
   place: UNED
   url: https://www.uned.es/
-  dates: { en: 2025 to 2026, es: de 2025 a 2026 }
-  start: 2025-10
-  end: 2026-09
+  start: 2025-09
+  end: 2026-07
   detail:
-    en: Teacher training for secondary and high-school mathematics.
-    es: Formación para dar clase de matemáticas en secundaria y bachillerato.
+    en: Teacher training for secondary and high-school mathematics, with a placement at a school in Seville.
+    es: Formación para dar clase de matemáticas en secundaria y bachillerato, con prácticas en un instituto de Sevilla.
 
-- kind: study
+- id: ies-pino-montano
+  kind: work
+  title: { en: Mathematics Teacher (placement), es: Profesor de Matemáticas en prácticas }
+  place: IES Pino Montano
+  location: { en: "Seville, Spain", es: "Sevilla, España" }
+  start: 2026-02
+  end: 2026-05
+  detail:
+    en: 215-hour placement in the Mathematics department, as part of the master's in teaching (UNED).
+    es: 215 horas de prácticas del Máster de Profesorado (UNED) en el departamento de Matemáticas.
+  web: false
+
+- id: master-big-data
+  kind: study
   title:
     en: Master's in Big Data, Data Science and AI
     es: Máster en Big Data, Data Science e Inteligencia Artificial
   place: Universidad Complutense de Madrid
   url: https://www.ucm.es/
-  dates: { en: 2024 to 2025, es: de 2024 a 2025 }
   start: 2024-10
   end: 2025-09
+  grade: 9.67
   detail:
     en: Average grade 9.67 out of 10. Machine learning, streaming architectures and language models.
     es: Nota media de 9,67 sobre 10. Aprendizaje automático, arquitecturas de streaming y modelos de lenguaje.
+  highlights:
+    - en: >-
+        Thesis: Tourism Assistant, a team of LLM agents that answers questions
+        about tourism in Spain with ARIMA forecasts and official documents (RAG),
+        served over MCP and deployed on Azure.
+      es: >-
+        TFM: Tourism Assistant, un equipo de agentes LLM que responde sobre el
+        turismo en España con predicciones ARIMA y documentos oficiales (RAG),
+        servido con MCP y desplegado en Azure.
 
-- kind: work
-  title: Connecta VLCi
+- id: organizaciones-agiles
+  kind: study
+  title:
+    en: Advanced Programme in Agile Organisations and Digital Transformation
+    es: Programa Superior en Organizaciones Ágiles y Transformación Digital
+  place: Universidad Camilo José Cela
+  start: 2024-09
+  end: 2025-03
+  grade: 9.0
+  detail:
+    en: Leadership, agile methods and digital transformation in a real working environment.
+    es: Liderazgo, metodologías ágiles y transformación digital en un entorno profesional real.
+  web: false
+
+- id: connecta-vlci
+  kind: work
+  title: { en: Project Management Intern, es: Prácticas en Jefatura de Proyectos }
   place: Telefónica
   url: https://www.telefonica.com
-  dates: { en: July to September 2024, es: de julio a septiembre de 2024 }
+  location: { en: "Seville, Spain", es: "Sevilla, España" }
   start: 2024-07
   end: 2024-09
   detail:
-    en: Helped connect 194 of Valencia's municipal buildings and facilities to the city's platform.
-    es: Participé en la conexión de 194 edificios e instalaciones municipales de Valencia a la plataforma de la ciudad.
+    en: Worked on Connecta VLCi, which links 194 of Valencia's municipal buildings to the city's platform.
+    es: Participé en Connecta VLCi, que conecta 194 edificios municipales de Valencia a la plataforma de la ciudad.
+  more:
+    en: Internship (FUE grant) in Smart Cities project management, during the project's delivery phase.
+    es: Prácticas (Beca FUE) en la Jefatura de Proyectos de Smart Cities, durante la fase de ejecución del proyecto.
 
-- kind: study
+- id: oliver-wyman
+  kind: work
+  title:
+    en: Bachelor's theses in Data Science, in collaboration
+    es: Trabajos de fin de grado en Ciencia de Datos, en colaboración
+  place: Oliver Wyman
+  location: { en: "Madrid, Spain", es: "Madrid, España" }
+  start: 2023-09
+  end: 2024-07
+  detail:
+    en: >-
+      Two theses, in Mathematics and Computer Science, on how to interpret
+      classification models.
+    es: >-
+      Dos TFG, de Matemáticas y de Informática, sobre interpretabilidad de
+      modelos de clasificación.
+  web: false
+  linkedin: false
+
+- id: doble-grado
+  kind: study
   title:
     en: Double Degree in Computer Science and Mathematics
     es: Doble Grado en Ingeniería Informática y Matemáticas
   place: Universidad Autónoma de Madrid
   url: https://www.uam.es/
-  dates: { en: 2019 to 2024, es: de 2019 a 2024 }
   start: 2019-09
-  end: 2024-06
+  end: 2024-07
+  grade: 8.4
   detail:
-    en: Algorithms, software engineering, statistics and numerical methods.
-    es: Algoritmos, ingeniería del software, estadística y métodos numéricos.
+    en: Algorithms, software engineering, statistics and numerical methods, with an Erasmus year in Wrocław, Poland.
+    es: Algoritmos, ingeniería del software, estadística y métodos numéricos, con un año de Erasmus en Breslavia (Polonia).
+
+- id: erasmus
+  kind: study
+  title: { en: Erasmus year in Computer Science and Mathematics, es: Movilidad Erasmus en Informática y Matemáticas }
+  place: Politechnika Wrocławska
+  start: 2022-10
+  end: 2023-06
+  detail:
+    en: A year at a technical university in Poland with a practical approach.
+    es: Un curso en una universidad técnica de Polonia con un enfoque práctico.
+  web: false
+
+- id: estalmat-alumno
+  kind: study
+  title: { en: ESTALMAT student, es: Alumno de ESTALMAT }
+  place: Universidad de Castilla-La Mancha
+  start: 2013-09
+  end: 2018-06
+  detail:
+    en: Programme for students with a talent for mathematics.
+    es: Programa de estímulo del talento matemático.
+  web: false
+  linkedin: false
+
+- id: conservatorio
+  kind: study
+  title: { en: Professional Music Degree, es: Enseñanzas Profesionales de Música }
+  place: Conservatorio Tomás de Torrejón y Velasco, Albacete
+  start: 2012-09
+  end: 2019-06
+  detail: { en: Professional music studies., es: Estudios profesionales de música. }
+  web: false
+  linkedin: false
+
+- id: bachillerato
+  kind: study
+  title: { en: Technological Baccalaureate, es: Bachillerato Tecnológico }
+  place: IES Bernardino del Campo, Albacete
+  start: 2017-09
+  end: 2019-05
+  grade: 10
+  detail: { en: Graduated with highest honours., es: Matrícula de Honor. }
+  web: false
+  linkedin: false

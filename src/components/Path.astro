@@ -1,6 +1,7 @@
 ---
 import { getContent } from '../lib/content';
-const { t, path } = getContent(Astro.currentLocale);
+const { t, path: all } = getContent(Astro.currentLocale);
+const path = all.filter((s) => s.web);
 const toYear = (s: string, endOfMonth = false) => {
   const [y, m] = s.split('-').map(Number);
   return y + (m - (endOfMonth ? 0 : 1)) / 12;

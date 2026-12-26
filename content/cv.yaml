@@ -1,0 +1,43 @@
+# Layout of the CV. The words live in the other files; this one decides what
+# goes in, in which order and how tight it is. The build stops if the CV takes
+# more than maxPages, so nothing ever spills over by accident.
+
+maxPages: 1
+photo: true
+fontSize: 8.9     # points
+spacing: 1        # 1 is normal, 0.9 tighter, 1.1 airier
+
+headline:
+  en: Computer Engineer and Mathematician | Data Engineering, Open Source and AI
+  es: Ingeniero Informático y Matemático | Ingeniería de datos, código abierto e IA
+
+summary:
+  en: >-
+    Developer on Telefónica's Smart Cities platform and one of the main authors
+    of two open-source FIWARE components, Kafnus and FIWARE Data Access.
+    Background in mathematics, data engineering and applied AI.
+  es: >-
+    Desarrollador en la plataforma de Smart Cities de Telefónica y uno de los
+    principales autores de dos componentes FIWARE de código abierto, Kafnus y
+    FIWARE Data Access. Base matemática, ingeniería de datos e IA aplicada.
+
+# Sections, top to bottom. For experience and education, list the ids from
+# path.yaml and how many bullet points to show (0 shows only the heading).
+sections:
+  - summary
+  - experience:
+      telefonica: 4
+      connecta-vlci: 1
+      estalmat-profesor: 1
+      oliver-wyman: 1
+  - education:
+      matematicas-avanzadas: 1
+      master-big-data: 1
+      master-profesorado: 0
+      organizaciones-agiles: 0
+      doble-grado: 0
+      erasmus: 0
+  - skills
+  - certifications
+  - recognitions
+  - languages
