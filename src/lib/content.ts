@@ -1,9 +1,13 @@
-import { parse } from 'yaml';
+import { parse, stringify } from 'yaml';
 import { z } from 'astro/zod';
 import profileRaw from '../../content/profile.yaml?raw';
 import projectsRaw from '../../content/projects.yaml?raw';
 import pathRaw from '../../content/path.yaml?raw';
 import skillsRaw from '../../content/skills.yaml?raw';
+import credentialsRaw from '../../content/credentials.yaml?raw';
+import cvRaw from '../../content/cv.yaml?raw';
+import linkedinRaw from '../../content/linkedin.yaml?raw';
+import { formatDates } from './dates';
 import { ui, type Lang } from './ui';
 
 const month = z.string().regex(/^\d{4}-\d{2}$/, 'use YYYY-MM, for example 2024-10');
@@ -13,6 +17,7 @@ const profileSchema = z.object({
   fullName: z.string(),
   role: z.string(),
   company: z.string(),
+  location: z.string(),
   tagline: z.string(),
   description: z.string(),
   about: z.array(z.string()),
@@ -21,9 +26,11 @@ const profileSchema = z.object({
   github: z.string(),
   cv: z.string().optional(),
   contact: z.string(),
+  languages: z.array(z.string()),
 });
 
 const projectSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9-]+$/, 'use lower-case letters, numbers and hyphens'),
   title: z.string(),
   summary: z.string(),
   link: z.string(),
@@ -33,20 +40,56 @@ const projectSchema = z.object({
   flow: z.array(z.array(z.string())).optional(),
 });
 
-const stepSchema = z.object({
+const stepSchema = z.strictObject({
+  id: z.string(),
   kind: z.enum(['work', 'study']),
   title: z.string(),
   place: z.string(),
   url: z.string().optional(),
-  dates: z.string(),
+  location: z.string().optional(),
   start: month,
   end: month.optional(),
+  grade: z.number().max(10).optional(),
   detail: z.string(),
+  highlights: z.array(z.string()).default([]),
+  more: z.string().optional(),
+  tech: z.array(z.string()).default([]),
+  web: z.boolean().default(true),
+  linkedin: z.boolean().default(true),
 });
 
 const skillSchema = z.object({
   group: z.string(),
   tools: z.array(z.string()),
+  more: z.array(z.string()).default([]),
+});
+
+const credentialsSchema = z.object({
+  recognitions: z.array(z.object({ title: z.string(), detail: z.string(), year: z.union([z.string(), z.number()]).transform(String) })),
+  certifications: z.array(z.string()),
+});
+
+const picks = z.record(z.string(), z.number().int().min(0));
+const cvSchema = z.strictObject({
+  maxPages: z.number().int().min(1),
+  photo: z.boolean(),
+  fontSize: z.number().min(7).max(13),
+  spacing: z.number().min(0.5).max(2),
+  headline: z.string(),
+  summary: z.string(),
+  sections: z.array(
+    z.union([
+      z.enum(['summary', 'skills', 'certifications', 'recognitions', 'languages']),
+      z.strictObject({ experience: picks }),
+      z.strictObject({ education: picks }),
+    ]),
+  ),
+});
+
+const linkedinSchema = z.object({
+  headline: z.string().max(220),
+  skills: z.array(z.string()),
+  about: z.string().max(2600),
 });
 
 /** Replace every { en, es } pair with the text for one language. */
@@ -65,7 +108,7 @@ function load<T extends z.ZodType>(file: string, raw: string, schema: T, lang: L
   const result = schema.safeParse(localise(parse(raw), lang));
   if (result.success) return result.data;
   const problems = result.error.issues.map((i) => `  ${i.path.join(' > ') || '(top level)'}: ${i.message}`);
-  throw new Error(`Problem in content/${file} (language: ${lang})\n${problems.join('\n')}`);
+  throw new Error(`Problem in ${file.includes("/") ? file : `content/${file}`} (language: ${lang})\n${problems.join('\n')}`);
 }
 
 const build = (lang: Lang) => ({
@@ -73,10 +116,40 @@ const build = (lang: Lang) => ({
   t: ui[lang],
   profile: load('profile.yaml', profileRaw, profileSchema, lang),
   projects: load('projects.yaml', projectsRaw, z.array(projectSchema), lang),
-  path: load('path.yaml', pathRaw, z.array(stepSchema), lang),
+  path: load('path.yaml', pathRaw, z.array(stepSchema), lang).map((s) => ({ ...s, dates: formatDates(s, lang) })),
   skills: load('skills.yaml', skillsRaw, z.array(skillSchema), lang),
+  credentials: load('credentials.yaml', credentialsRaw, credentialsSchema, lang),
+  linkedin: load('linkedin.yaml', linkedinRaw, linkedinSchema, lang),
 });
 const content = { en: build('en'), es: build('es') };
+export type Content = ReturnType<typeof build>;
+export type Step = Content['path'][number];
+
+export interface CvSection { type: string; steps: { step: Step; bullets: string[] }[] }
+
+/**
+ * The CV layout, with the entries it asks for already looked up. A variant is
+ * YAML text whose fields replace the ones in cv.yaml, to adapt a CV to one job.
+ */
+export function getCv(lang: Lang, variant = '', file = 'cv.yaml') {
+  const raw = stringify({ ...parse(cvRaw), ...(parse(variant) ?? {}) });
+  const { sections, ...layout } = load(file, raw, cvSchema, lang);
+  const byId = new Map(content[lang].path.map((s) => [s.id, s]));
+  return {
+    ...layout,
+    sections: sections.map((section): CvSection => {
+      if (typeof section === 'string') return { type: section, steps: [] };
+      const [[type, chosen]] = Object.entries(section) as [string, Record<string, number>][];
+      const steps = Object.entries(chosen).map(([id, count]) => {
+        const step = byId.get(id);
+        if (!step) throw new Error(`Problem in ${file.includes("/") ? file : `content/${file}`}\n  sections > ${type}: there is no "${id}" in path.yaml`);
+        return { step, bullets: (step.highlights.length ? step.highlights : [step.detail]).slice(0, count) };
+      });
+      return { type, steps };
+    }),
+  };
+}
+export type Cv = ReturnType<typeof getCv>;
 
 /** Content for the page being rendered: pass Astro.currentLocale. */
 export const getContent = (locale: string | undefined) => content[locale === 'es' ? 'es' : 'en'];

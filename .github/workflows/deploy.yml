@@ -3,15 +3,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -25,16 +24,56 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: node scripts/readme.mjs profile-readme.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: profile-readme
+          path: profile-readme.md
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
+  # A pull request only checks that everything builds.
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Copies the README to the profile repository, <user>/<user>. It needs the
+  # secret PROFILE_DEPLOY_KEY, a key that can write to that repository only.
+  profile:
+    if: github.ref == 'refs/heads/main'
+    needs: deploy
+    runs-on: ubuntu-latest
+    env:
+      KEY: ${{ secrets.PROFILE_DEPLOY_KEY }}
+    steps:
+      - if: env.KEY == ''
+        run: echo "::notice::PROFILE_DEPLOY_KEY is not set, so the GitHub profile was not updated."
+      - if: env.KEY != ''
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/${{ github.repository_owner }}
+          ssh-key: ${{ env.KEY }}
+      - if: env.KEY != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: profile-readme
+          path: ${{ runner.temp }}
+      - if: env.KEY != ''
+        run: |
+          cp "$RUNNER_TEMP/profile-readme.md" README.md
+          git diff --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Update README from the website"
+          git push

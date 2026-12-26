@@ -1,0 +1,49 @@
+# LinkedIn has no way to update a profile from outside, so `npm run sync` turns
+# this and the other files into text to paste. Jobs and studies come from
+# path.yaml; only what is specific to LinkedIn is here.
+
+headline:   # 220 characters at most
+  en: >-
+    Smart Cities Developer @Telefónica | FIWARE Open Source | Computer Engineer
+    and Mathematician | MSc in Data Science, Big Data & AI
+  es: >-
+    Desarrollador en Smart Cities @Telefónica | Open Source FIWARE | Ingeniero
+    Informático y Matemático | Máster Data Science, Big Data & Inteligencia
+    Artificial
+
+skills:
+  - { en: Data Engineering, es: Ingeniería de datos }
+  - Apache Kafka
+  - { en: Mathematics, es: Matemáticas }
+
+about:      # 2,600 characters at most
+  en: |-
+    I'm a computer engineer and mathematician. I work as a developer on Telefónica's Smart Cities platform, close to data engineering: how the data a city generates comes in, how it is stored and how it is queried.
+
+    I'm one of the main developers of two open-source components in the FIWARE ecosystem:
+
+    • Kafnus, the Kafka-based persistence system that replaces Cygnus.
+    • FIWARE Data Access, which exposes analytical data through parameterised APIs over DuckDB and Parquet, replacing Pentaho CDA.
+
+    I have also contributed to Orion Context Broker and the IoT Agents, and worked with OpenMetadata on data governance.
+
+    The other half of my profile is mathematics. I took the double degree in Computer Science and Mathematics at UAM and the master's in Big Data, Data Science and AI at UCM. I'm now studying the master's in Advanced Mathematics at UNED (Statistics and Operations Research), with a focus on data science.
+
+    I also enjoy teaching it. I was an ESTALMAT student from 2013 to 2018, and today I'm back as a teacher at ESTALMAT Castilla-La Mancha. I have also completed UNED's master's in teaching, specialising in Mathematics.
+
+    Outside work: sport, reading and music.
+  es: |-
+    Soy ingeniero informático y matemático. Trabajo como desarrollador en la plataforma de Smart Cities de Telefónica, muy relacionado con la ingeniería de datos: cómo llegan, se almacenan y se consultan los datos que generan las ciudades.
+
+    Soy uno de los principales desarrolladores de dos componentes Open Source del ecosistema FIWARE:
+
+    • Kafnus, el sistema de persistencia basado en Kafka que sustituye a Cygnus.
+    • FIWARE Data Access, que expone datos analíticos mediante APIs parametrizables sobre DuckDB y Parquet, en sustitución de Pentaho CDA.
+
+    También he contribuido a Orion Context Broker y a los IoT Agents, y he trabajado con OpenMetadata en gobierno del dato.
+
+    La otra mitad de mi perfil son las matemáticas. Estudié el doble grado en Informática y Matemáticas en la UAM y el Máster en Big Data, Data Science e IA en la UCM. Ahora curso el Máster en Matemáticas Avanzadas de la UNED (Estadística e Investigación Operativa), orientado a la ciencia de datos.
+
+    Además, me gusta enseñarlas. Fui alumno de ESTALMAT entre 2013 y 2018 y hoy vuelvo como profesor en ESTALMAT Castilla-La Mancha. También he completado el Máster de Profesorado de la UNED en la especialidad de Matemáticas.
+
+    Fuera del trabajo: deporte, lectura y música.

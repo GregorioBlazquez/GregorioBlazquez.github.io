@@ -1,0 +1,72 @@
+---
+/** A project's own page: what it solves, how, and what I did. */
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Flow from './Flow.astro';
+import Contact from './Contact.astro';
+import { getCase } from '../lib/cases';
+import { getContent } from '../lib/content';
+import { address } from '../lib/ui';
+interface Props { slug: string }
+const { slug } = Astro.props;
+const { lang, t, profile, projects } = getContent(Astro.currentLocale);
+const project = projects.find((p) => p.slug === slug)!;
+const { role, status, Text } = getCase(slug, lang);
+const page = `projects/${slug}/`;
+const list = new Intl.ListFormat(lang === 'en' ? 'en-GB' : lang, { type: 'conjunction' });
+---
+<Base title={`${project.title}, ${profile.name}`} description={project.summary} page={page}>
+  <header>
+    <Nav page={page} />
+    <div class="intro">
+      <p class="by"><a href={address(lang)}>{profile.name}</a></p>
+      <h1>{project.title}</h1>
+      <p class="summary">{project.summary}</p>
+      <p class="links">
+        <a href={project.link}>{project.linkLabel ?? t.viewCode}</a>
+        {project.moreLinks.map((l) => <a href={l.url}>{l.label}</a>)}
+      </p>
+    </div>
+  </header>
+  <main>
+    {project.flow && <div class="section diagram"><Flow stages={project.flow} /></div>}
+    <div class="section body">
+      <dl>
+        <div><dt>{t.role}</dt><dd>{role}</dd></div>
+        <div><dt>{t.status}</dt><dd>{status}</dd></div>
+        {project.stack.length > 0 && <div><dt>{t.builtWith}</dt><dd>{list.format(project.stack)}</dd></div>}
+      </dl>
+      <div class="text"><Text /></div>
+    </div>
+    <nav class="section others" aria-label={t.moreProjects}>
+      <h2>{t.moreProjects}</h2>
+      <ul>{projects.filter((p) => p.slug !== slug).map((p) => <li><a href={address(lang, `projects/${p.slug}/`)}>{p.title}</a></li>)}</ul>
+    </nav>
+  </main>
+  <Contact />
+</Base>
+
+<style>
+  header { background: var(--cobalt); color: #fff; }
+  .intro { padding: clamp(2rem, 5vw, 4rem) var(--gutter) clamp(2.5rem, 5vw, 4rem); }
+  .by { font: 600 1.05rem/1.4 var(--display); color: var(--on-cobalt); }
+  h1 { margin: 0.9rem 0 0; font: 800 clamp(2.2rem, 5.4vw, 4.75rem)/1 var(--display); font-stretch: 112%; letter-spacing: -0.02em; text-wrap: balance; }
+  .summary { max-width: 42rem; margin-top: 1.4rem; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.45; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; margin-top: 1.2rem; font-weight: 600; }
+  .diagram { background: #fff; }
+  .body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2rem, 5vw, 5rem); }
+  dl { display: grid; align-content: start; gap: 1.2rem; margin: 0; max-width: 22rem; }
+  dt { font: 600 1rem/1.3 var(--display); color: var(--cobalt); }
+  dd { margin: 0.2rem 0 0; font-size: 1.05rem; line-height: 1.5; }
+  .text { max-width: 40rem; }
+  .text :global(h2) { margin-top: 2.6rem; font-size: clamp(1.4rem, 2.3vw, 1.9rem); font-weight: 750; font-stretch: 108%; }
+  .text :global(h2:first-child) { margin-top: 0; }
+  .text :global(p), .text :global(ul) { margin: 1rem 0 0; }
+  .text :global(ul) { padding-left: 1.2rem; }
+  .text :global(li + li) { margin-top: 0.6rem; }
+  .text :global(li::marker) { color: var(--cobalt); }
+  .others { background: #fff; padding-block: clamp(2.5rem, 5vw, 4rem); }
+  .others h2 { font-size: 1.5rem; }
+  .others ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; list-style: none; margin: 1rem 0 0; padding: 0; font-weight: 600; color: var(--cobalt); }
+  @media (max-width: 46rem) { .body { grid-template-columns: 1fr; } }
+</style>

@@ -1,6 +1,8 @@
 # Projects, in the order they appear. Any text can be written once, or as
 # en: / es: when it needs translating.
 #
+#   slug                   required, name of its page: /projects/<slug>/. The
+#                          page itself is written in cases/<slug>.en.md and .es.md
 #   title, summary, link   required
 #   linkLabel              optional, replaces "View the code"
 #   stack                  optional list
@@ -8,7 +10,8 @@
 #                          column; put several names in it to stack them.
 #   moreLinks              optional list of { label, url }
 
-- title: Kafnus
+- slug: kafnus
+  title: Kafnus
   summary:
     en: >-
       Moves live city data into storage. Kafnus reads the notifications a FIWARE
@@ -28,7 +31,8 @@
     - [Kafnus Connect]
     - [PostGIS, MongoDB, HTTP]
 
-- title: FIWARE Data Access
+- slug: fiware-data-access
+  title: FIWARE Data Access
   summary:
     en: >-
       Lets applications query large historical datasets through reusable,
@@ -48,7 +52,8 @@
     - [DuckDB]
     - [{ en: Parameterised API, es: API parametrizada }]
 
-- title: Tourism Assistant
+- slug: tourism-assistant
+  title: Tourism Assistant
   summary:
     en: >-
       My master's thesis. Ask it about tourism in Spain and a team of LLM agents
@@ -66,7 +71,8 @@
     - [{ en: MCP server, es: Servidor MCP }]
     - [{ en: Agents, es: Agentes }]
 
-- title:
+- slug: black-box
+  title:
     en: Opening the black box
     es: Abrir la caja negra
   summary:

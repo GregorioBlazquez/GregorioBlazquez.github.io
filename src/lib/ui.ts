@@ -2,6 +2,8 @@
 export const languages = { en: 'English', es: 'Español' } as const;
 export type Lang = keyof typeof languages;
 export const homes: Record<Lang, string> = { en: '/', es: '/es/' };
+/** A page's address in one language. `page` is relative to the home page: '' or 'projects/kafnus/'. */
+export const address = (lang: Lang, page = '') => homes[lang] + page;
 
 const en = {
   sections: 'Sections',
@@ -13,7 +15,11 @@ const en = {
   portrait: 'Portrait of',
   email: 'Email',
   viewCode: 'View the code',
+  readCase: 'How it works',
   builtWith: 'Built with',
+  role: 'My role',
+  status: 'Status',
+  moreProjects: 'Other projects',
   work: 'Work',
   and: 'and',
   study: 'study, often at the same time.',
@@ -31,7 +37,11 @@ const es: typeof en = {
   portrait: 'Retrato de',
   email: 'Correo',
   viewCode: 'Ver el código',
+  readCase: 'Cómo funciona',
   builtWith: 'Hecho con',
+  role: 'Mi papel',
+  status: 'Estado',
+  moreProjects: 'Otros proyectos',
   work: 'Trabajo',
   and: 'y',
   study: 'estudios, a menudo a la vez.',
