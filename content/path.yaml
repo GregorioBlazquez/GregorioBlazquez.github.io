@@ -1,0 +1,68 @@
+# Jobs and studies, newest first. Any text can be written once, or as
+# en: / es: when it needs translating.
+#
+#   kind         work or study (sets the colour)
+#   dates        the text people read
+#   start, end   YYYY-MM, used to place the bar. Leave out end if it's ongoing.
+
+- kind: work
+  title: { en: Smart Cities Developer, es: Desarrollador de Smart Cities }
+  place: Telefónica
+  url: https://www.telefonica.com
+  dates: { en: October 2024 to now, es: desde octubre de 2024 }
+  start: 2024-10
+  detail:
+    en: >-
+      Building the Smart Cities platform: Kafnus, FIWARE Data Access, and
+      bringing OpenMetadata into the architecture.
+    es: >-
+      Desarrollo de la plataforma de Smart Cities: Kafnus, FIWARE Data Access y
+      la integración de OpenMetadata en la arquitectura.
+
+- kind: study
+  title: { en: Master's in Mathematics Teaching, es: Máster en Profesorado de Matemáticas }
+  place: UNED
+  url: https://www.uned.es/
+  dates: { en: 2025 to 2026, es: de 2025 a 2026 }
+  start: 2025-10
+  end: 2026-09
+  detail:
+    en: Teacher training for secondary and high-school mathematics.
+    es: Formación para dar clase de matemáticas en secundaria y bachillerato.
+
+- kind: study
+  title:
+    en: Master's in Big Data, Data Science and AI
+    es: Máster en Big Data, Data Science e Inteligencia Artificial
+  place: Universidad Complutense de Madrid
+  url: https://www.ucm.es/
+  dates: { en: 2024 to 2025, es: de 2024 a 2025 }
+  start: 2024-10
+  end: 2025-09
+  detail:
+    en: Average grade 9.67 out of 10. Machine learning, streaming architectures and language models.
+    es: Nota media de 9,67 sobre 10. Aprendizaje automático, arquitecturas de streaming y modelos de lenguaje.
+
+- kind: work
+  title: Connecta VLCi
+  place: Telefónica
+  url: https://www.telefonica.com
+  dates: { en: July to September 2024, es: de julio a septiembre de 2024 }
+  start: 2024-07
+  end: 2024-09
+  detail:
+    en: Helped connect 194 of Valencia's municipal buildings and facilities to the city's platform.
+    es: Participé en la conexión de 194 edificios e instalaciones municipales de Valencia a la plataforma de la ciudad.
+
+- kind: study
+  title:
+    en: Double Degree in Computer Science and Mathematics
+    es: Doble Grado en Ingeniería Informática y Matemáticas
+  place: Universidad Autónoma de Madrid
+  url: https://www.uam.es/
+  dates: { en: 2019 to 2024, es: de 2019 a 2024 }
+  start: 2019-09
+  end: 2024-06
+  detail:
+    en: Algorithms, software engineering, statistics and numerical methods.
+    es: Algoritmos, ingeniería del software, estadística y métodos numéricos.

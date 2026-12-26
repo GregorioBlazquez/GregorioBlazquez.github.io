@@ -1,0 +1,21 @@
+---
+import { getContent } from '../lib/content';
+const { t, profile } = getContent(Astro.currentLocale);
+---
+<footer id="contact">
+  <h2>{t.contact}</h2>
+  <p>{profile.contact}</p>
+  <p class="links">
+    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+    <a href={profile.linkedin} rel="me">LinkedIn</a>
+    <a href={profile.github} rel="me">GitHub</a>
+    {profile.cv && <a href={profile.cv}>CV</a>}
+  </p>
+</footer>
+
+<style>
+  footer { background: var(--cobalt); color: #fff; padding: clamp(2.5rem, 5vw, 4rem) var(--gutter); }
+  h2 { font-size: 1.5rem; }
+  p { margin-top: 0.6rem; max-width: 40rem; color: var(--on-cobalt); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; margin-top: 1.25rem; color: #fff; font-weight: 600; }
+</style>

@@ -1,0 +1,87 @@
+# Projects, in the order they appear. Any text can be written once, or as
+# en: / es: when it needs translating.
+#
+#   title, summary, link   required
+#   linkLabel              optional, replaces "View the code"
+#   stack                  optional list
+#   flow                   optional diagram, left to right. Each line is one
+#                          column; put several names in it to stack them.
+#   moreLinks              optional list of { label, url }
+
+- title: Kafnus
+  summary:
+    en: >-
+      Moves live city data into storage. Kafnus reads the notifications a FIWARE
+      Context Broker publishes, processes them as Kafka streams and saves them
+      where they are needed. It was built to replace Cygnus.
+    es: >-
+      Lleva los datos de la ciudad en tiempo real hasta donde se almacenan.
+      Kafnus lee las notificaciones que publica un Context Broker de FIWARE, las
+      procesa como flujos de Kafka y las guarda donde hacen falta. Nació para
+      sustituir a Cygnus.
+  link: https://github.com/telefonicaid/kafnus
+  stack: [Kafka, Node.js, Kafka Connect, PostGIS, MongoDB]
+  flow:
+    - [Context Broker]
+    - [Kafka]
+    - [Kafnus NGSI]
+    - [Kafnus Connect]
+    - [PostGIS, MongoDB, HTTP]
+
+- title: FIWARE Data Access
+  summary:
+    en: >-
+      Lets applications query large historical datasets through reusable,
+      parameterised APIs. The data stays in object storage as Parquet files and
+      DuckDB does the reading. It also answers clients written for the older
+      Pentaho CDA.
+    es: >-
+      Permite que las aplicaciones consulten grandes históricos mediante APIs
+      parametrizadas y reutilizables. Los datos se quedan en almacenamiento de
+      objetos como ficheros Parquet y DuckDB se encarga de leerlos. También
+      responde a clientes escritos para el antiguo Pentaho CDA.
+  link: https://github.com/telefonicaid/fiware-data-access
+  stack: [Node.js, DuckDB, MinIO, PostgreSQL, MongoDB]
+  flow:
+    - [PostgreSQL, MongoDB, { en: Uploaded files, es: Ficheros subidos }]
+    - [{ en: Parquet on MinIO, es: Parquet en MinIO }]
+    - [DuckDB]
+    - [{ en: Parameterised API, es: API parametrizada }]
+
+- title: Tourism Assistant
+  summary:
+    en: >-
+      My master's thesis. Ask it about tourism in Spain and a team of LLM agents
+      answers, using forecasts trained on official visitor and spending figures
+      and the reports published alongside them.
+    es: >-
+      Mi trabajo de fin de máster. Le preguntas por el turismo en España y
+      responde un equipo de agentes LLM, apoyado en predicciones entrenadas con
+      datos oficiales de visitantes y gasto y en los informes que los acompañan.
+  link: https://github.com/GregorioBlazquez/TFM
+  stack: [Python, MCP, RAG, FastAPI, ARIMA, Azure]
+  flow:
+    - [{ en: INE tourism data, es: Datos de turismo del INE }]
+    - [{ en: Forecasts, es: Predicciones }, { en: Document search, es: Búsqueda documental }]
+    - [{ en: MCP server, es: Servidor MCP }]
+    - [{ en: Agents, es: Agentes }]
+
+- title:
+    en: Opening the black box
+    es: Abrir la caja negra
+  summary:
+    en: >-
+      Two bachelor's theses on one question: why did the model decide that? The
+      mathematics one builds up the theory behind Shapley values and SHAP. The
+      computer science one puts SHAP, PFI, PDP and ALE to work in experiments.
+    es: >-
+      Dos trabajos de fin de grado sobre una misma pregunta: ¿por qué ha
+      decidido eso el modelo? El de Matemáticas desarrolla la teoría de los
+      valores de Shapley y SHAP. El de Informática pone a prueba SHAP, PFI, PDP
+      y ALE con experimentos.
+  link: https://github.com/GregorioBlazquez/TFG-Mates
+  linkLabel: { en: Mathematics thesis, es: TFG de Matemáticas }
+  moreLinks:
+    - label: { en: Computer science thesis, es: TFG de Informática }
+      url: https://github.com/GregorioBlazquez/TFG-Informatica
+  stack: [Python, SHAP, scikit-learn]

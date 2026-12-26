@@ -1,0 +1,19 @@
+---
+/** The hero simulation. See src/lib/walk.ts for the model. */
+import { getContent } from '../lib/content';
+const { t } = getContent(Astro.currentLocale);
+---
+<div id="walk" role="img" aria-label={t.walkLabel}>
+  <canvas></canvas>
+  <canvas></canvas>
+</div>
+
+<script>
+  import { startWalk } from '../lib/walk';
+  startWalk(document.getElementById('walk')!);
+</script>
+
+<style>
+  div { position: relative; height: clamp(10rem, 27svh, 16rem); margin-bottom: 1rem; touch-action: pan-y; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+</style>

@@ -1,0 +1,12 @@
+# Tools, by group. Each group is one full-width row, so four to seven per group
+# looks best. A tool lights up for a project when it is spelled the same way in
+# that project's stack in projects.yaml.
+
+- group: { en: Languages, es: Lenguajes }
+  tools: [Python, Node.js, Java, SQL, Bash, R, C]
+- group: { en: Data, es: Datos }
+  tools: [Kafka, FIWARE, PostgreSQL, MongoDB, DuckDB]
+- group: { en: Models, es: Modelos }
+  tools: [PyTorch, TensorFlow, scikit-learn, Pandas, NumPy]
+- group: { en: Delivery, es: Despliegue }
+  tools: [Docker, FastAPI, Azure, GitHub Actions]

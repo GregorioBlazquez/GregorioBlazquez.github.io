@@ -1,0 +1,13 @@
+---
+import { getContent } from '../lib/content';
+const { profile } = getContent(Astro.currentLocale);
+---
+<section class="section" id="about">
+  {profile.about.map((p) => <p>{p}</p>)}
+</section>
+
+<style>
+  section { display: grid; gap: 1.2em; }
+  p { max-width: 42rem; }
+  p:first-child { max-width: 50rem; font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1.38; }
+</style>

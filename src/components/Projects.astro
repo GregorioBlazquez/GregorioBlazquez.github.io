@@ -1,0 +1,36 @@
+---
+import Flow from './Flow.astro';
+import { getContent } from '../lib/content';
+const { lang, t, projects } = getContent(Astro.currentLocale);
+const list = new Intl.ListFormat(lang === 'en' ? 'en-GB' : lang, { type: 'conjunction' });
+---
+<section class="section" id="projects">
+  <h2>{t.projects}</h2>
+  {projects.map((p) => (
+      <article>
+        <div class="head">
+          <h3>{p.title}</h3>
+          <div>
+            <p>{p.summary}</p>
+            {p.stack.length > 0 && <p class="facts">{t.builtWith} {list.format(p.stack)}.</p>}
+            <p class="links">
+              <a href={p.link}>{p.linkLabel ?? t.viewCode}</a>
+              {p.moreLinks.map((l) => <a href={l.url}>{l.label}</a>)}
+            </p>
+          </div>
+        </div>
+        {p.flow && <Flow stages={p.flow} />}
+      </article>
+  ))}
+</section>
+
+<style>
+  section { background: #fff; }
+  article { display: grid; gap: clamp(1.75rem, 3vw, 2.75rem); margin-top: clamp(3rem, 5vw, 5rem); }
+  .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem clamp(2rem, 5vw, 5rem); }
+  .head > div { display: grid; gap: 0.9rem; max-width: 40rem; }
+  h3 { color: var(--cobalt); }
+  .facts { color: var(--quiet); font-size: 1rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-weight: 600; color: var(--cobalt); }
+  @media (max-width: 46rem) { .head { grid-template-columns: 1fr; } }
+</style>

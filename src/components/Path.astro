@@ -1,0 +1,58 @@
+---
+import { getContent } from '../lib/content';
+const { t, path } = getContent(Astro.currentLocale);
+const toYear = (s: string, endOfMonth = false) => {
+  const [y, m] = s.split('-').map(Number);
+  return y + (m - (endOfMonth ? 0 : 1)) / 12;
+};
+const today = new Date();
+const now = today.getFullYear() + today.getMonth() / 12 + today.getDate() / 365;
+const first = Math.floor(Math.min(...path.map((s) => toYear(s.start))));
+const last = Math.ceil(Math.max(now, ...path.map((s) => (s.end ? toYear(s.end, true) : now))));
+const pct = (y: number) => ((y - first) / (last - first)) * 100;
+const years = Array.from({ length: last - first }, (_, i) => first + i);
+---
+<section class="section" id="path">
+  <h2>{t.path}</h2>
+  <p class="lede">
+    <span class="key work"></span> {t.work} {t.and} <span class="key study"></span> {t.study}
+  </p>
+  <ol style={`--years:${years.length}`}>
+    <li class="axis" aria-hidden="true">{years.map((y) => <span>{y}</span>)}</li>
+    {path.map((s) => {
+      const from = pct(toYear(s.start));
+      const to = pct(s.end ? toYear(s.end, true) : now);
+      return (
+        <li class="step">
+          <div class="track" aria-hidden="true">
+            <span class:list={['bar', s.kind, { open: !s.end }]} style={`left:${from}%;width:${to - from}%`} />
+          </div>
+          <div class="text">
+            <div>
+              <h3>{s.title}</h3>
+              <p class="place">{s.url ? <a href={s.url}>{s.place}</a> : s.place}, {s.dates}</p>
+            </div>
+            <p>{s.detail}</p>
+          </div>
+        </li>
+      );
+    })}
+  </ol>
+</section>
+
+<style>
+  ol { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; }
+  .axis { display: grid; grid-template-columns: repeat(var(--years), 1fr); font: 600 0.95rem var(--display); color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .step { padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
+  .track { position: relative; height: 1.6rem; margin-top: 0.4rem;
+    background: repeating-linear-gradient(90deg, #b9c5e6 0 1px, transparent 1px calc(100% / var(--years))); }
+  .bar { position: absolute; inset-block: 0; }
+  .work { background: var(--cobalt); }
+  .study { background: var(--albero); }
+  .open { clip-path: polygon(0 0, calc(100% - 0.8rem) 0, 100% 50%, calc(100% - 0.8rem) 100%, 0 100%); }
+  .key { display: inline-block; width: 1.5em; height: 0.7em; margin-right: 0.15em; }
+  .text { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0.4rem clamp(2rem, 5vw, 5rem); margin-top: 0.9rem; }
+  h3 { font-size: clamp(1.2rem, 1.8vw, 1.45rem); }
+  .place { margin-top: 0.3rem; color: var(--quiet); }
+  @media (max-width: 46rem) { .text { grid-template-columns: 1fr; } .axis { font-size: 0.8rem; font-stretch: 75%; } }
+</style>

@@ -1,0 +1,49 @@
+---
+import '@fontsource-variable/anybody/standard.css';
+import '@fontsource-variable/literata/opsz.css';
+import '@fontsource-variable/literata/opsz-italic.css';
+import '../styles/global.css';
+import { getContent } from '../lib/content';
+import { homes } from '../lib/ui';
+
+const { lang, profile } = getContent(Astro.currentLocale);
+interface Props { title?: string; noindex?: boolean }
+const { title = `${profile.name}, ${profile.role}`, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.fullName,
+  jobTitle: profile.role,
+  worksFor: { '@type': 'Organization', name: profile.company },
+  url: Astro.site,
+  sameAs: [profile.linkedin, profile.github],
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={profile.description} />
+    <meta name="theme-color" content="#1d3fbb" />
+    {!noindex && Object.entries(homes).map(([code, href]) => <link rel="alternate" hreflang={code} href={new URL(href, Astro.site)} />)}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={Astro.site} />}
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={profile.description} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(lang === 'es' ? '/og-es.png' : '/og.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

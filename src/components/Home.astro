@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
+import Base from '../layouts/Base.astro';
+import Walk from './Walk.astro';
+import About from './About.astro';
+import Projects from './Projects.astro';
+import Path from './Path.astro';
+import Tools from './Tools.astro';
+import Contact from './Contact.astro';
+import { getContent } from '../lib/content';
+import { homes, languages, type Lang } from '../lib/ui';
+const { lang, t, profile } = getContent(Astro.currentLocale);
+const other: Lang = lang === 'en' ? 'es' : 'en';
+---
+<Base>
+  <header>
+    <nav aria-label={t.sections}>
+      <a href="#projects">{t.projects}</a>
+      <a href="#path">{t.path}</a>
+      <a href="#tools">{t.tools}</a>
+      <a href="#contact">{t.contact}</a>
+      <a class="lang" href={homes[other]} hreflang={other} lang={other}>{languages[other]}</a>
+    </nav>
+    <div class="person">
+      <Image src={portrait} alt={`${t.portrait} ${profile.name}`} width={460} height={460} quality={85} loading="eager" />
+      <div>
+        <h1>{profile.name}</h1>
+        <p>{profile.tagline}</p>
+        <p class="links">
+          <a href={`mailto:${profile.email}`}>{t.email}</a>
+          <a href={profile.linkedin} rel="me">LinkedIn</a>
+          <a href={profile.github} rel="me">GitHub</a>
+          {profile.cv && <a href={profile.cv}>CV</a>}
+        </p>
+      </div>
+    </div>
+    <Walk />
+  </header>
+  <main>
+    <About />
+    <Projects />
+    <Path />
+    <Tools />
+  </main>
+  <Contact />
+</Base>
+
+<style>
+  header { background: var(--cobalt); color: #fff; overflow: hidden; }
+  nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.2rem 1.6rem; padding: 1.5rem var(--gutter) 0; font: 600 1.05rem/1.7 var(--display); }
+  nav a { text-decoration: none; }
+  nav a:hover { text-decoration: underline; text-decoration-thickness: 0.12em; }
+  nav .lang { color: var(--albero); }
+  .person { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(1.75rem, 5vw, 5rem); align-items: center; padding: clamp(2rem, 5vw, 4rem) var(--gutter) clamp(1.5rem, 3vw, 2.5rem); }
+  .person img { width: 100%; height: auto; }
+  h1 { margin: 0; font: 800 clamp(2.2rem, 5.4vw, 4.75rem)/1 var(--display); font-stretch: 112%; letter-spacing: -0.02em; }
+  .person p { max-width: 36rem; margin-top: 1.1rem; font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.45; text-wrap: balance; }
+  .person .links { display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; font-size: 1.1rem; font-weight: 600; }
+  @media (max-width: 46rem) {
+    nav { justify-content: flex-start; column-gap: 1.1rem; font-size: 1rem; }
+    .person { grid-template-columns: 1fr; }
+    .person img { max-width: 13rem; }
+  }
+</style>

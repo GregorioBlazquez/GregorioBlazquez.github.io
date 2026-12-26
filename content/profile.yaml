@@ -1,0 +1,69 @@
+# Who you are. Any text can be written once (used in both languages) or as:
+#   en: English text
+#   es: Spanish text
+
+name: Gregorio Blázquez
+fullName: Gregorio Blázquez Martínez
+role:
+  en: Smart Cities Developer
+  es: Desarrollador de Smart Cities
+company: Telefónica
+
+# The sentence at the top of the page.
+tagline:
+  en: >-
+    Mathematician and developer in Seville. I build the data systems that
+    Telefónica's smart cities run on.
+  es: >-
+    Matemático y desarrollador en Sevilla. Construyo los sistemas de datos que
+    mueven las ciudades inteligentes de Telefónica.
+
+# Used by search engines and link previews.
+description:
+  en: >-
+    Gregorio Blázquez, Smart Cities developer at Telefónica. FIWARE, Kafka,
+    data engineering and applied AI, with a background in mathematics.
+  es: >-
+    Gregorio Blázquez, desarrollador de Smart Cities en Telefónica. FIWARE,
+    Kafka, ingeniería de datos e IA aplicada, con formación en matemáticas.
+
+# One list item per paragraph. The first one is shown larger.
+about:
+  - en: >-
+      I work in Telefónica's Smart Cities department, on the FIWARE platform
+      that takes in what a city's sensors and services report and turns it into
+      data people can query.
+    es: >-
+      Trabajo en el departamento de Smart Cities de Telefónica, en la plataforma
+      FIWARE que recoge lo que cuentan los sensores y servicios de una ciudad y
+      lo convierte en datos que se pueden consultar.
+  - en: >-
+      Most of my time goes into two open-source projects, Kafnus and FIWARE Data
+      Access. Before that I studied Mathematics and Computer Science at the
+      Universidad Autónoma de Madrid, then took a master's in Big Data, Data
+      Science and AI at the Complutense. After that I started another one, in
+      teaching mathematics.
+    es: >-
+      Dedico la mayor parte del tiempo a dos proyectos de código abierto, Kafnus
+      y FIWARE Data Access. Antes estudié Matemáticas e Ingeniería Informática
+      en la Universidad Autónoma de Madrid e hice un máster en Big Data, Data
+      Science e IA en la Complutense. Después empecé otro, el de profesorado de
+      matemáticas.
+  - en: Away from the keyboard I play padel and football, run, and climb.
+    es: Lejos del teclado juego al pádel y al fútbol, corro y escalo.
+
+email: grblazquezm@gmail.com
+linkedin: https://www.linkedin.com/in/grblazquezm
+github: https://github.com/GregorioBlazquez
+
+# To show a CV link: put the PDF in public/ and uncomment the next line.
+# For one per language, use en: /cv-en.pdf and es: /cv-es.pdf below it instead.
+# cv: /cv.pdf
+
+contact:
+  en: >-
+    Happy to talk about smart cities, data pipelines or open source. Email is
+    the quickest way to reach me.
+  es: >-
+    Encantado de hablar de ciudades inteligentes, datos o código abierto. Lo más
+    rápido es escribirme un correo.

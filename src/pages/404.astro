@@ -1,0 +1,16 @@
+---
+// GitHub Pages serves this one page for every missing address, in both languages.
+import Base from '../layouts/Base.astro';
+---
+<Base title="404" noindex>
+  <main class="section">
+    <h1>Not even Seldon saw this coming</h1>
+    <p class="lede">There is no page at this address. <a href="/">Go to the homepage</a></p>
+    <p class="lede" lang="es">No hay ninguna página en esta dirección. <a href="/es/">Ir al inicio</a></p>
+  </main>
+</Base>
+
+<style>
+  main { min-height: 100svh; background: var(--cobalt); color: #fff; display: grid; align-content: center; justify-items: start; }
+  h1 { margin: 0; max-width: 14ch; font: 800 clamp(2.5rem, 8vw, 7rem)/0.95 var(--display); font-stretch: 110%; letter-spacing: -0.02em; }
+</style>
