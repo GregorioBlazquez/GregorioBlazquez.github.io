@@ -37,6 +37,7 @@ const projectSchema = z.object({
   linkLabel: z.string().optional(),
   moreLinks: z.array(z.object({ label: z.string(), url: z.string() })).default([]),
   stack: z.array(z.string()).default([]),
+  tools: z.array(z.string()).default([]),
   flow: z.array(z.array(z.string())).optional(),
 });
 
@@ -60,7 +61,6 @@ const stepSchema = z.strictObject({
 
 const skillSchema = z.object({
   group: z.string(),
-  cvGroup: z.string().optional(),
   tools: z.array(z.string()),
   more: z.array(z.string()).default([]),
 });
@@ -123,6 +123,10 @@ const build = (lang: Lang) => ({
   linkedin: load('linkedin.yaml', linkedinRaw, linkedinSchema, lang),
 });
 const content = { en: build('en'), es: build('es') };
+for (const { slug, tools } of content.en.projects) {
+  const unknown = tools.filter((tool) => !content.en.skills.some((s) => s.tools.includes(tool)));
+  if (unknown.length) throw new Error(`Problem in content/projects.yaml\n  ${slug} > tools: not in skills.yaml: ${unknown.join(', ')}`);
+}
 export type Content = ReturnType<typeof build>;
 export type Step = Content['path'][number];
 

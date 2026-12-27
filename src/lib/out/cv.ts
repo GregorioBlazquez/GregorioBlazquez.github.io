@@ -74,7 +74,7 @@ export function cvHtml(content: Content, cv: Cv, site: string, assets: Assets, e
   const list = (items: string[]) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
   const blocks: Record<string, () => string> = {
     summary: () => `<p>${esc(cv.summary)}</p>`,
-    skills: () => list(skills.map((s) => `<strong>${esc(s.cvGroup ?? s.group)}:</strong> ${esc([...s.tools, ...s.more].join(', '))}`)),
+    skills: () => list(skills.map((s) => `<strong>${esc(s.group)}:</strong> ${esc([...s.tools, ...s.more].join(', '))}`)),
     certifications: () => `<p>${esc(credentials.certifications.join('; '))}</p>`,
     recognitions: () => list(credentials.recognitions.filter((r) => r.cv).map((r) => `<strong>${esc(r.title)}</strong> (${esc(r.year)}). ${esc(r.detail)}`)),
     languages: () => `<p>${esc(profile.languages.join('; '))}</p>`,

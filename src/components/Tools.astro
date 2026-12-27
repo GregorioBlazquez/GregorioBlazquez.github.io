@@ -1,20 +1,22 @@
 ---
 /**
  * A table of tools, one row per group. Projects light up the tools in their own
- * stack (matched by name with content/projects.yaml), and a tool lights up the
- * projects that use it.
+ * stack and tools (matched by name with content/projects.yaml), and a tool
+ * lights up the projects that use it.
  */
 import { getContent } from '../lib/content';
 const { t, skills, projects } = getContent(Astro.currentLocale);
 const known = new Set(skills.flatMap((s) => s.tools));
-const used = projects.filter((p) => p.stack.some((tool) => known.has(tool)));
+const used = projects
+  .map((p) => ({ title: p.title, tools: [...p.stack, ...p.tools].filter((tool) => known.has(tool)) }))
+  .filter((p) => p.tools.length);
 ---
 <section class="section" id="tools">
   <h2>{t.tools}</h2>
   <div class="projects">
     <p id="tools-hint">{t.toolsHint}</p>
     {used.map((p) => (
-      <button type="button" aria-pressed="false" aria-describedby="tools-hint" data-stack={JSON.stringify(p.stack)}>{p.title}</button>
+      <button type="button" aria-pressed="false" aria-describedby="tools-hint" data-stack={JSON.stringify(p.tools)}>{p.title}</button>
     ))}
   </div>
   {skills.map(({ group, tools }) => (
@@ -63,9 +65,9 @@ const used = projects.filter((p) => p.stack.some((tool) => known.has(tool)));
   button:hover, button.uses { background: var(--albero); }
   button[aria-pressed='true'] { background: var(--cobalt); color: #fff; }
   button:focus-visible { outline-color: var(--ink); }
-  .group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); align-items: baseline; gap: 0.4rem 2rem; padding: 1.1rem 0; border-top: 1px solid #d5ddf0; }
+  .group { display: grid; grid-template-columns: 16rem minmax(0, 1fr); align-items: baseline; gap: 0.4rem 2rem; padding: 1.1rem 0; border-top: 1px solid #d5ddf0; }
   h3 { font-size: 1.25rem; font-weight: 700; }
-  .row { display: flex; flex-wrap: wrap; gap: 0.3rem 1.8rem; list-style: none; margin: 0; padding: 0; font: 600 1.35rem/1.4 var(--display); cursor: default; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; list-style: none; margin: 0; padding: 0; font: 600 1.25rem/1.4 var(--display); cursor: default; }
   li { transition: color 0.2s; }
   .picking li { color: #8391b8; }
   .picking li.lit { color: var(--cobalt); }

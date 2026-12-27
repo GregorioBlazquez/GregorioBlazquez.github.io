@@ -5,7 +5,9 @@
 #                          page itself is written in cases/<slug>.en.md and .es.md
 #   title, summary, link   required
 #   linkLabel              optional, replaces "View the code"
-#   stack                  optional list
+#   stack                  optional list, shown as "Built with"
+#   tools                  optional, the rest of what it uses. Only lights up the
+#                          tools table, so each name must be in skills.yaml.
 #   flow                   optional diagram, left to right. Each line is one
 #                          column; put several names in it to stack them.
 #   moreLinks              optional list of { label, url }
@@ -24,6 +26,7 @@
       sustituir a Cygnus.
   link: https://github.com/telefonicaid/kafnus
   stack: [Kafka, Node.js, Kafka Connect, PostGIS, MongoDB]
+  tools: [FIWARE, PostgreSQL, SQL, Python, Docker, GitHub Actions]
   flow:
     - [Context Broker]
     - [Kafka]
@@ -46,6 +49,7 @@
       responde a clientes escritos para el antiguo Pentaho CDA.
   link: https://github.com/telefonicaid/fiware-data-access
   stack: [Node.js, DuckDB, MinIO, PostgreSQL, MongoDB]
+  tools: [FIWARE, SQL, Docker, GitHub Actions]
   flow:
     - [PostgreSQL, MongoDB, { en: Uploaded files, es: Ficheros subidos }]
     - [{ en: Parquet on MinIO, es: Parquet en MinIO }]
@@ -65,6 +69,7 @@
       datos oficiales de visitantes y gasto y en los informes que los acompañan.
   link: https://github.com/GregorioBlazquez/TFM
   stack: [Python, MCP, RAG, FastAPI, ARIMA, Azure]
+  tools: [LangChain, scikit-learn, Pandas, NumPy, SHAP, Docker]
   flow:
     - [{ en: INE tourism data, es: Datos de turismo del INE }]
     - [{ en: Forecasts, es: Predicciones }, { en: Document search, es: Búsqueda documental }]
@@ -91,3 +96,4 @@
     - label: { en: Computer science thesis, es: TFG de Informática }
       url: https://github.com/GregorioBlazquez/TFG-Informatica
   stack: [Python, SHAP, scikit-learn]
+  tools: [Pandas, NumPy, TensorFlow]
