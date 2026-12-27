@@ -1,19 +1,16 @@
 # Tools, by group. Each group is one row of a table on the website. A tool
-# lights up for a project when it is spelled the same way in that project's
-# stack in projects.yaml.
+# lights up for a project when that project lists it, in stack or in tools, in
+# projects.yaml.
 #
 #   more      optional, extra ones that only appear in the CV
-#   cvGroup   optional, another name for the group in the CV
 
 - group: { en: Programming, es: Lenguajes }
   tools: [Python, Node.js, Java, SQL, Bash, R, C]
 - group: { en: Data, es: Datos }
-  tools: [Kafka, FIWARE, PostgreSQL, MongoDB, DuckDB]
-  more: [PostGIS, MinIO, OpenMetadata, Power BI]
-- group: { en: Models, es: Modelos }
-  cvGroup: { en: Data Science and AI, es: Ciencia de datos e IA }
-  tools: [PyTorch, TensorFlow, scikit-learn, Pandas, NumPy]
-  more: [{ en: statistics, es: estadística }, { en: time series, es: series temporales }, SHAP, RAG]
+  tools: [Kafka, FIWARE, PostgreSQL, PostGIS, MongoDB, DuckDB, MinIO, OpenMetadata, Power BI]
+- group: { en: Data Science and AI, es: Ciencia de datos e IA }
+  tools: [scikit-learn, Pandas, NumPy, SHAP, TensorFlow, PyTorch, LangChain, RAG, MCP]
+  more: [{ en: statistics, es: estadística }]
 - group: { en: Delivery, es: Despliegue }
   tools: [Docker, FastAPI, Azure, GitHub Actions]
   more: [Git, Linux]

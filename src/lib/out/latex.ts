@@ -25,7 +25,7 @@ ${bullets.map((b) => `        \\item {${tex(b)}}`).join('\n')}
   const env = (name: string, body: string) => `\\begin{${name}}\n${body}\n\\end{${name}}`;
   // The class has no room for short sections, so these two become rows of the skills table.
   const rows = [
-    ...skills.map((s) => skill(s.cvGroup ?? s.group, [...s.tools, ...s.more].join(', '))),
+    ...skills.map((s) => skill(s.group, [...s.tools, ...s.more].join(', '))),
     ...[['certifications', credentials.certifications], ['languages', profile.languages]].flatMap(([type, items]) =>
       cv.sections.some((s) => s.type === type) ? [skill(titles[lang][type as 'languages'], (items as string[]).join('; '))] : []),
   ];
