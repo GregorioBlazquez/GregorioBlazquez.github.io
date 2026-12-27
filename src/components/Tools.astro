@@ -1,8 +1,8 @@
 ---
 /**
- * Rows of tools that always fill the page width. The font has a width axis, so
- * highlighting one tool widens it and squeezes its neighbours. Projects light
- * up the tools in their own stack (matched by name with content/projects.yaml).
+ * A table of tools, one row per group. Projects light up the tools in their own
+ * stack (matched by name with content/projects.yaml), and a tool lights up the
+ * projects that use it.
  */
 import { getContent } from '../lib/content';
 const { t, skills, projects } = getContent(Astro.currentLocale);
@@ -28,67 +28,21 @@ const used = projects.filter((p) => p.stack.some((tool) => known.has(tool)));
 <script>
   const section = document.getElementById('tools')!;
   const buttons = [...section.querySelectorAll('button')].map((el) => ({ el, stack: JSON.parse(el.dataset.stack!) as string[] }));
-  const rows = [...section.querySelectorAll<HTMLElement>('.row')].map((el) => ({
-    el,
-    words: [...el.children].map((li) => ({ el: li as HTMLElement, name: li.textContent!, widths: [0, 0, 0] })),
-  }));
-  const wide = matchMedia('(min-width: 46.01rem)');
-  const STOPS = [50, 100, 150]; // font-stretch values measured for each word
+  const tools = [...section.querySelectorAll('li')].map((el) => ({ el, name: el.textContent! }));
   let pinned: string[] = []; // tools of the pressed project
 
-  /** Width of a word at any stretch, between the measured stops. */
-  function widthAt([narrow, normal, broad]: number[], stretch: number) {
-    return stretch < 100
-      ? narrow + ((normal - narrow) * (stretch - 50)) / 50
-      : normal + ((broad - normal) * (stretch - 100)) / 50;
-  }
-
-  function measure() {
-    section.classList.add('measuring');
-    STOPS.forEach((stretch, i) => {
-      for (const { words } of rows) for (const w of words) w.el.style.fontStretch = `${stretch}%`;
-      for (const { words } of rows) for (const w of words) w.widths[i] = w.el.getBoundingClientRect().width;
-    });
-    section.classList.remove('measuring');
-  }
-
-  /** Largest value in [50, 150] for which `fits` holds. */
-  function largest(fits: (stretch: number) => boolean) {
-    let lo = 50, hi = 150;
-    for (let i = 0; i < 12; i++) {
-      const mid = (lo + hi) / 2;
-      if (fits(mid)) lo = mid;
-      else hi = mid;
-    }
-    return lo;
-  }
-
   function show(active: string[]) {
-    for (const { el, stack } of buttons) el.classList.toggle('uses', active.length === 1 && stack.includes(active[0]));
     section.classList.toggle('picking', active.length > 0);
-    for (const { el, words } of rows) {
-      const lit = words.map((w) => active.includes(w.name));
-      words.forEach((w, i) => w.el.classList.toggle('lit', lit[i]));
-      if (!wide.matches) {
-        for (const w of words) w.el.style.fontStretch = '';
-        continue;
-      }
-      const gap = parseFloat(getComputedStyle(el).columnGap);
-      const room = el.clientWidth - gap * (words.length - 1);
-      const total = (on: number, off: number) => words.reduce((sum, w, i) => sum + widthAt(w.widths, lit[i] ? on : off), 0);
-      const any = lit.includes(true);
-      const on = any ? largest((s) => total(s, Math.min(s, 62)) <= room) : 100;
-      const off = largest((s) => (!any || s <= on) && total(any ? on : s, s) <= room);
-      words.forEach((w, i) => (w.el.style.fontStretch = `${(lit[i] ? on : off).toFixed(1)}%`));
-    }
+    for (const { el, name } of tools) el.classList.toggle('lit', active.includes(name));
+    for (const { el, stack } of buttons) el.classList.toggle('uses', active.length === 1 && stack.includes(active[0]));
   }
   const rest = () => show(pinned);
 
-  for (const { words } of rows) for (const w of words) {
-    w.el.addEventListener('pointerenter', () => show([w.name]));
-    w.el.addEventListener('click', () => show([w.name]));
+  for (const { el, name } of tools) {
+    el.addEventListener('pointerenter', () => show([name]));
+    el.addEventListener('pointerleave', rest);
+    el.addEventListener('click', () => show([name]));
   }
-  for (const { el } of rows) el.addEventListener('pointerleave', rest);
   for (const { el, stack } of buttons) {
     el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(stack); });
     el.addEventListener('pointerleave', rest);
@@ -99,41 +53,22 @@ const used = projects.filter((p) => p.stack.some((tool) => known.has(tool)));
       rest();
     });
   }
-
-  let lastWidth = 0;
-  document.fonts.ready.then(() =>
-    new ResizeObserver(() => {
-      if (section.clientWidth === lastWidth) return;
-      lastWidth = section.clientWidth;
-      // Lay out without animating; only highlights should move.
-      section.classList.add('still');
-      measure();
-      rest();
-      void section.offsetWidth;
-      section.classList.remove('still');
-    }).observe(section),
-  );
 </script>
 
 <style>
-  section { background: #fff; overflow: hidden; }
+  section { background: #fff; }
   .projects { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 1.25rem 0 clamp(1.5rem, 3vw, 2.5rem); }
   .projects p { margin-right: 0.5rem; }
   button { appearance: none; border: 0; padding: 0.5rem 0.85rem; background: #e3e9f8; color: var(--ink); font: 600 1rem/1.2 var(--display); cursor: pointer; }
   button:hover, button.uses { background: var(--albero); }
   button[aria-pressed='true'] { background: var(--cobalt); color: #fff; }
   button:focus-visible { outline-color: var(--ink); }
-  .group { margin-top: clamp(0.9rem, 1.6vw, 1.4rem); }
-  h3 { font-size: 1rem; font-weight: 600; font-stretch: 100%; letter-spacing: 0; color: var(--quiet); }
-  .row {
-    display: flex; justify-content: space-between; column-gap: 0.4em; list-style: none; margin: 0; padding: 0;
-    font: 800 clamp(2rem, 4vw, 4.75rem)/1.12 var(--display); white-space: nowrap; cursor: default;
-  }
-  li { transition: font-stretch 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.2s; }
+  .group { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); align-items: baseline; gap: 0.4rem 2rem; padding: 1.1rem 0; border-top: 1px solid #d5ddf0; }
+  h3 { font-size: 1.25rem; font-weight: 700; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.3rem 1.8rem; list-style: none; margin: 0; padding: 0; font: 600 1.35rem/1.4 var(--display); cursor: default; }
+  li { transition: color 0.2s; }
   .picking li { color: #8391b8; }
   .picking li.lit { color: var(--cobalt); }
-  .still li { transition: none; }
-  .measuring .row { width: max-content; }
-  @media (max-width: 46rem) { .row { flex-wrap: wrap; justify-content: flex-start; font-size: 1.9rem; font-stretch: 80%; } }
+  @media (max-width: 46rem) { .group { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { li { transition: none; } }
 </style>

@@ -60,12 +60,13 @@ const stepSchema = z.strictObject({
 
 const skillSchema = z.object({
   group: z.string(),
+  cvGroup: z.string().optional(),
   tools: z.array(z.string()),
   more: z.array(z.string()).default([]),
 });
 
 const credentialsSchema = z.object({
-  recognitions: z.array(z.object({ title: z.string(), detail: z.string(), year: z.union([z.string(), z.number()]).transform(String) })),
+  recognitions: z.array(z.object({ title: z.string(), detail: z.string(), year: z.union([z.string(), z.number()]).transform(String), cv: z.boolean().default(true) })),
   certifications: z.array(z.string()),
 });
 

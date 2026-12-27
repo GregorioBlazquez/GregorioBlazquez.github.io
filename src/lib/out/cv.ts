@@ -12,12 +12,11 @@ export interface Extras { phone?: string }
 export interface Assets { fonts: string; photo: string }
 
 export const titles = {
-  en: { summary: 'Profile', experience: 'Experience', education: 'Education', skills: 'Skills', certifications: 'Certifications', recognitions: 'Awards', languages: 'Languages', grade: 'Grade' },
-  es: { summary: 'Perfil', experience: 'Experiencia', education: 'Educación', skills: 'Habilidades', certifications: 'Certificaciones', recognitions: 'Reconocimientos', languages: 'Idiomas', grade: 'Nota' },
+  en: { summary: 'Profile', experience: 'Experience', education: 'Education', skills: 'Skills', certifications: 'Certifications', recognitions: 'Awards', languages: 'Languages', grade: 'Grade', site: 'Website' },
+  es: { summary: 'Perfil', experience: 'Experiencia', education: 'Educación', skills: 'Habilidades', certifications: 'Certificaciones', recognitions: 'Reconocimientos', languages: 'Idiomas', grade: 'Nota', site: 'Web' },
 };
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 export const gradeText = (grade: number, lang: 'en' | 'es') =>
   `${titles[lang].grade}:\u00a0${String(grade).replace('.', lang === 'es' ? ',' : '.')}/10`;
 
@@ -26,7 +25,7 @@ function page({ lang, profile }: Content, cv: Pick<Cv, 'headline' | 'photo' | 'f
     esc(profile.location),
     ...(extras.phone ? [`<a href="tel:${extras.phone.replace(/\s/g, '')}">${esc(extras.phone)}</a>`] : []),
     `<a href="mailto:${profile.email}">${profile.email}</a>`,
-    ...[site, profile.linkedin, profile.github].map((url) => `<a href="${url}">${bare(url)}</a>`),
+    ...[[titles[lang].site, site], ['LinkedIn', profile.linkedin], ['GitHub', profile.github]].map(([name, url]) => `<a class="named" href="${url}">${name}</a>`),
   ];
   return `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><title>${esc(title)}</title>
@@ -38,6 +37,7 @@ ${assets.fonts}
 /* Ligatures would reach recruiting software as odd characters. */
 body { font: ${cv.fontSize}pt/1.3 Literata, serif; font-variant-ligatures: none; color: #0d1740; }
 a { color: inherit; text-decoration: none; }
+.named { color: #1d3fbb; text-decoration: underline; text-underline-offset: 0.15em; }
 header { display: flex; align-items: center; gap: 5mm; padding-bottom: calc(var(--u) * 0.8); border-bottom: 1.6pt solid #1d3fbb; }
 header img { width: 23mm; height: 23mm; object-fit: cover; }
 h1 { font: 800 2.35em/1.05 Anybody, sans-serif; color: #1d3fbb; }
@@ -50,8 +50,6 @@ h2 { margin-top: calc(var(--u) * 0.85); font: 800 1.22em/1.2 Anybody, sans-serif
 h3 { font-size: 1.05em; font-weight: 700; }
 .place { color: #46517c; }
 .dates { white-space: nowrap; }
-.short h3, .short p { display: inline; }
-.short .place::before { content: "| "; }
 ul { padding-left: 1.4em; }
 li { margin-top: calc(var(--u) * 0.1); }
 li::marker { color: #1d3fbb; }
@@ -76,16 +74,16 @@ export function cvHtml(content: Content, cv: Cv, site: string, assets: Assets, e
   const list = (items: string[]) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
   const blocks: Record<string, () => string> = {
     summary: () => `<p>${esc(cv.summary)}</p>`,
-    skills: () => list(skills.map((s) => `<strong>${esc(s.group)}:</strong> ${esc([...s.tools, ...s.more].join(', '))}`)),
+    skills: () => list(skills.map((s) => `<strong>${esc(s.cvGroup ?? s.group)}:</strong> ${esc([...s.tools, ...s.more].join(', '))}`)),
     certifications: () => `<p>${esc(credentials.certifications.join('; '))}</p>`,
-    recognitions: () => list(credentials.recognitions.map((r) => `<strong>${esc(r.title)}</strong> (${esc(r.year)}). ${esc(r.detail)}`)),
+    recognitions: () => list(credentials.recognitions.filter((r) => r.cv).map((r) => `<strong>${esc(r.title)}</strong> (${esc(r.year)}). ${esc(r.detail)}`)),
     languages: () => `<p>${esc(profile.languages.join('; '))}</p>`,
   };
   const body = cv.sections.map(({ type, steps }) => {
     const inner = blocks[type]?.() ?? steps.map(({ step, bullets }) => {
       const where = [step.place, step.location, step.grade && gradeText(step.grade, lang)].filter(Boolean).join(', ');
       // Dates follow the place on one line: set apart on the right, recruiting software can lose them.
-      return `<div class="entry${bullets.length ? '' : ' short'}"><h3>${esc(step.title)}</h3> <p class="place">${esc(where)} <span class="dates">| ${shortDates(step, lang)}</span></p>${bullets.length ? list(bullets.map(esc)) : ''}</div>`;
+      return `<div class="entry"><h3>${esc(step.title)}</h3> <p class="place">${esc(where)} <span class="dates">| ${shortDates(step, lang)}</span></p>${bullets.length ? list(bullets.map(esc)) : ''}</div>`;
     }).join('\n');
     return `<section><h2>${titles[lang][type as keyof typeof titles.en]}</h2>${inner}</section>`;
   }).join('\n');
