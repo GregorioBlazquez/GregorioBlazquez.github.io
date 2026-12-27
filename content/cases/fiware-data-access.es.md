@@ -1,5 +1,5 @@
 ---
-role: Uno de los principales desarrolladores. Es mi proyecto principal ahora
+role: Uno de los principales desarrolladores
 status: En uso en la plataforma de Smart Cities. Componente FIWARE en incubación
 ---
 

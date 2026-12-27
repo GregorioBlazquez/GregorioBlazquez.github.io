@@ -1,5 +1,5 @@
 ---
-role: One of the main developers. It is my main project now
+role: One of the main developers
 status: In use on the Smart Cities platform. FIWARE incubating component
 ---
 

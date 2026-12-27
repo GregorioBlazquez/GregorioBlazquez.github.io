@@ -25,14 +25,14 @@ ${bullets.map((b) => `        \\item {${tex(b)}}`).join('\n')}
   const env = (name: string, body: string) => `\\begin{${name}}\n${body}\n\\end{${name}}`;
   // The class has no room for short sections, so these two become rows of the skills table.
   const rows = [
-    ...skills.map((s) => skill(s.group, [...s.tools, ...s.more].join(', '))),
+    ...skills.map((s) => skill(s.cvGroup ?? s.group, [...s.tools, ...s.more].join(', '))),
     ...[['certifications', credentials.certifications], ['languages', profile.languages]].flatMap(([type, items]) =>
       cv.sections.some((s) => s.type === type) ? [skill(titles[lang][type as 'languages'], (items as string[]).join('; '))] : []),
   ];
   const blocks: Record<string, () => string> = {
     summary: () => `\\par\\vspace{-1.5mm}\n{\\paragraphstyle ${tex(cv.summary)}\\par}`,
     skills: () => env('cvskills', rows.join('\n')),
-    recognitions: () => env('cvhonors', credentials.recognitions.map((r) => honor(r.title, r.detail, r.year)).join('\n')),
+    recognitions: () => env('cvhonors', credentials.recognitions.filter((r) => r.cv).map((r) => honor(r.title, r.detail, r.year)).join('\n')),
   };
   const body = cv.sections.filter(({ type }) => type !== 'certifications' && type !== 'languages').map(({ type, steps }) => {
     const inner = blocks[type]?.() ?? env('cventries', steps.map(({ step, bullets }) =>

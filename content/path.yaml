@@ -29,13 +29,14 @@
       consultan.
   highlights:
     - en: >-
-        FIWARE Data Access (my main project now): Node.js service that exposes
-        analytical data through reusable, parameterised APIs, using DuckDB over
-        Parquet files in MinIO. It replaces Pentaho CDA.
+        FIWARE Data Access: one of the main developers of this Node.js service,
+        which exposes analytical data through reusable, parameterised APIs, using
+        DuckDB over Parquet files in MinIO. It replaces Pentaho CDA.
       es: >-
-        FIWARE Data Access (mi proyecto principal ahora): servicio en Node.js que
-        expone datos analíticos mediante APIs parametrizadas y reutilizables, con
-        DuckDB sobre ficheros Parquet en MinIO. Sustituye a Pentaho CDA.
+        FIWARE Data Access: uno de los principales desarrolladores de este
+        servicio en Node.js, que expone datos analíticos mediante APIs
+        parametrizadas y reutilizables, con DuckDB sobre ficheros Parquet en
+        MinIO. Sustituye a Pentaho CDA.
     - en: >-
         Kafnus: one of the main developers of this Kafka-based persistence
         system, which replaces Cygnus and stores NGSI notifications in PostGIS
@@ -72,11 +73,11 @@
   start: 2025-10
   detail:
     en: >-
-      Saturday sessions for students aged 11 to 15 with a talent for
-      mathematics.
+      Saturday sessions for students aged 12 to 16 (years 1 to 4 of secondary
+      school) with a talent for mathematics.
     es: >-
-      Clases los sábados para alumnado de 6º de Primaria a 3º de ESO con talento
-      matemático.
+      Clases los sábados para alumnado de 12 a 16 años, de 1º a 4º de ESO, con
+      talento matemático.
   more:
     en: >-
       ESTALMAT is the project of Spain's Royal Academy of Sciences that finds
@@ -179,6 +180,13 @@
     es: >-
       Dos TFG, de Matemáticas y de Informática, sobre interpretabilidad de
       modelos de clasificación.
+  highlights:
+    - en: >-
+        Interpretability of classification models: the theory of Shapley values,
+        and experiments with SHAP, PFI, PDP and ALE.
+      es: >-
+        Interpretabilidad de modelos de clasificación: teoría de los valores de
+        Shapley y experimentos con SHAP, PFI, PDP y ALE.
   web: false
   linkedin: false
 
