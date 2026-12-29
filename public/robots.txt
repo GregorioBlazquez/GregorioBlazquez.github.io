@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://gregorio.hermanosblazquez.com/sitemap-index.xml
+Sitemap: https://gregorio.hermanosblazquez.com/sitemap.xml
