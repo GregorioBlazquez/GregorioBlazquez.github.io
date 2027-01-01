@@ -34,7 +34,10 @@ const person = {
     {!noindex && translations.map((code) => <link rel="alternate" hreflang={code} href={new URL(address(code, page), Astro.site)} />)}
     {!noindex && <link rel="alternate" hreflang="x-default" href={new URL(address('en', page), Astro.site)} />}
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* Browsers keep icons for a long time: raise the number when the icon changes. */}
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png?v=2" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap.xml" />
     <meta property="og:type" content="website" />
