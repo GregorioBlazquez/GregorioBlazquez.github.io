@@ -7,10 +7,15 @@ import Base from '../layouts/Base.astro';
     <h1>Not even Seldon saw this coming</h1>
     <p class="lede">There is no page at this address. <a href="/">Go to the homepage</a></p>
     <p class="lede" lang="es">No hay ninguna página en esta dirección. <a href="/es/">Ir al inicio</a></p>
+    <div class="seldon">
+      <p>Hari Seldon is the mathematician in Isaac Asimov’s <a href="https://en.wikipedia.org/wiki/Foundation_(novel_series)"><cite>Foundation</cite></a>. He uses statistics to predict the future of whole civilisations, but never that of a single person.</p>
+      <p lang="es">Hari Seldon es el matemático de <a href="https://es.wikipedia.org/wiki/Saga_de_la_Fundaci%C3%B3n"><cite>Fundación</cite></a>, de Isaac Asimov. Predice con estadística el futuro de civilizaciones enteras, pero nunca el de una sola persona.</p>
+    </div>
   </main>
 </Base>
 
 <style>
   main { min-height: 100svh; background: var(--cobalt); color: #fff; display: grid; align-content: center; justify-items: start; }
   h1 { margin: 0; max-width: 14ch; font: 800 clamp(2.5rem, 8vw, 7rem)/0.95 var(--display); font-stretch: 110%; letter-spacing: -0.02em; }
+  .seldon { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem 2.5rem; max-width: 52rem; margin-top: 3rem; color: var(--on-cobalt); font-size: 1.05rem; }
 </style>
