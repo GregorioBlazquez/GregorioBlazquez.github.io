@@ -6,7 +6,7 @@ import '../styles/global.css';
 import { getContent } from '../lib/content';
 import { address, homes, type Lang } from '../lib/ui';
 
-const { lang, profile } = getContent(Astro.currentLocale);
+const { lang, profile, credentials } = getContent(Astro.currentLocale);
 /** `page` is this page's address, relative to the home page. */
 interface Props { title?: string; description?: string; page?: string; noindex?: boolean }
 const { title = `${profile.name}, ${profile.role}`, description = profile.description, page = '', noindex = false } = Astro.props;
@@ -19,6 +19,7 @@ const person = {
   jobTitle: profile.role,
   worksFor: { '@type': 'Organization', name: profile.company },
   url: Astro.site,
+  award: credentials.recognitions.filter((r) => r.cv).map((r) => `${r.title} (${r.year})`),
   sameAs: [profile.linkedin, profile.github],
 };
 ---
