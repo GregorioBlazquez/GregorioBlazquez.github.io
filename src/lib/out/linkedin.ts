@@ -5,8 +5,8 @@ import { gradeText } from './cv';
 
 const LIMITS = { headline: 220, about: 2600, description: 2000 };
 const words = {
-  en: { head: 'Headline', about: 'About', work: 'Experience', study: 'Education', skills: 'Top skills', certs: 'Licences and certifications', awards: 'Honours and awards', langs: 'Languages', tech: 'Technologies', of: 'of', chars: 'characters' },
-  es: { head: 'Titular', about: 'Acerca de', work: 'Experiencia', study: 'Educación', skills: 'Aptitudes principales', certs: 'Licencias y certificaciones', awards: 'Reconocimientos y premios', langs: 'Idiomas', tech: 'Tecnologías', of: 'de', chars: 'caracteres' },
+  en: { head: 'Headline', about: 'About', work: 'Experience', study: 'Education', skills: 'Top skills', certs: 'Licences and certifications', awards: 'Honours and awards', featured: 'Links for the Featured section', langs: 'Languages', tech: 'Technologies', of: 'of', chars: 'characters' },
+  es: { head: 'Titular', about: 'Acerca de', work: 'Experiencia', study: 'Educación', skills: 'Aptitudes principales', certs: 'Licencias y certificaciones', awards: 'Reconocimientos y premios', featured: 'Enlaces para la sección Destacado', langs: 'Idiomas', tech: 'Tecnologías', of: 'de', chars: 'caracteres' },
 };
 
 export function linkedin({ lang, profile, path, credentials, linkedin: own }: Content): string {
@@ -54,7 +54,11 @@ ${list(credentials.certifications)}
 
 ## ${w.awards}
 
-${list(credentials.recognitions.map((r) => `${r.title} (${r.year}). ${r.detail}`))}
+${credentials.recognitions.map((r) => `### ${r.title} (${r.year})\n\n${field(r.title, r.story?.text.join('\n\n') ?? r.detail, LIMITS.description)}`).join('\n\n')}
+
+## ${w.featured}
+
+${list(credentials.recognitions.flatMap((r) => r.story?.links ?? []).map((l) => `${l.source}. ${l.what}: <${l.url}>`))}
 
 ## ${w.langs}
 

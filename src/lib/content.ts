@@ -65,8 +65,22 @@ const skillSchema = z.object({
   more: z.array(z.string()).default([]),
 });
 
+const storySchema = z.strictObject({
+  title: z.string(),
+  hook: z.array(z.string()).default([]),
+  text: z.array(z.string()).min(1),
+  photos: z.array(z.strictObject({ file: z.string(), caption: z.string(), alt: z.string() })).default([]),
+  links: z.array(z.strictObject({ source: z.string(), what: z.string(), url: z.url() })).default([]),
+});
+
 const credentialsSchema = z.object({
-  recognitions: z.array(z.object({ title: z.string(), detail: z.string(), year: z.union([z.string(), z.number()]).transform(String), cv: z.boolean().default(true) })),
+  recognitions: z.array(z.strictObject({
+    title: z.string(),
+    detail: z.string(),
+    year: z.union([z.string(), z.number()]).transform(String),
+    cv: z.boolean().default(true),
+    story: storySchema.optional(),
+  })),
   certifications: z.array(z.string()),
 });
 
@@ -97,7 +111,11 @@ const linkedinSchema = z.object({
 function localise(value: unknown, lang: Lang): unknown {
   if (Array.isArray(value)) return value.map((v) => localise(v, lang));
   if (value && typeof value === 'object') {
-    if ('en' in value || 'es' in value) return localise((value as Record<string, unknown>)[lang], lang);
+    if ('en' in value || 'es' in value) {
+      const extra = Object.keys(value).filter((k) => k !== 'en' && k !== 'es');
+      if (extra.length) throw new Error(`Problem in content/\n  a text has more than en and es ("${extra.join('", "')}"). Put texts with commas between quotes: ${JSON.stringify(value)}`);
+      return localise((value as Record<string, unknown>)[lang], lang);
+    }
     return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, localise(v, lang)]));
   }
   // Typographic apostrophes, so the YAML can use the plain ones on the keyboard.

@@ -5,3 +5,7 @@ dist/
 .env.*
 .DS_Store
 
+
+# This repository is public: only photos prepared for the website are uploaded.
+content/photos/*
+!content/photos/movers-*.jpg
