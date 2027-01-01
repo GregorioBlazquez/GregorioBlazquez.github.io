@@ -75,5 +75,6 @@ Nothing about the person is in `src/`. Copy this repository and change:
 
 1. Everything in `content/`, and the photo in `src/assets/portrait.jpg`.
 2. The domain, in `public/CNAME`, `public/robots.txt` and `astro.config.mjs`.
-3. The icons, `public/favicon.svg` and `public/apple-touch-icon.png`.
+3. The icons, `public/favicon.*`, `public/favicon-96.png` and
+   `public/apple-touch-icon.png`.
 4. The colours and fonts, at the top of `src/styles/global.css`.
